@@ -1,0 +1,33 @@
+{
+  "name": "Laravel Auto-Test 开发环境",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+//   "workspaceFolder": "/var/www/html",
+  "remoteUser": "vscode",
+//   "forwardPorts": ["8000:8000"],
+    "runArgs": ["--net=host"],
+  "portsAttributes": {
+    "8000": {
+      "label": "Laravel 测试服务",
+      "onAutoForward": "openBrowser",
+      "requireLocalPort": true
+    }
+  },
+//   "postCreateCommand": "composer install && php artisan key:generate && php artisan storage:link --force",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "onecentlin.laravel-blade",
+        "xdebug.php-debug",
+        "neilbrayfield.php-docblocker"
+      ],
+      "settings": {
+        "php.validate.executablePath": "/usr/local/bin/php",
+        "editor.formatOnSave": true,
+        "editor.tabSize": 4
+      }
+    }
+  }
+}
